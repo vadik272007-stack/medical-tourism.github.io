@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинский туризм в Китай — Красота и здоровье</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (заголовки) + Inter (основной текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        'cream-dark': '#F0E9DD',
+                        burgundy: '#8B1E3F',
+                        'burgundy-dark': '#6B152F',
+                        gold: '#C9A25B',
+                        'gold-light': '#DFC48F',
+                        jade: '#2C523E',
+                        'jade-light': '#E9F0EC',
+                        charcoal: '#2A2624',
+                        muted: '#665E58',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-burgundy selection:text-white">
+
+    <!-- 1. Шапка сайта (Header) -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gold/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Логотип -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-burgundy text-gold flex items-center justify-center shadow-sm group-hover:bg-burgundy-dark transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3c-1.5 3.5-5 5.5-5 9.5a5 5 0 0 0 10 0c0-4-3.5-6-5-9.5Z"/>
+                            <path d="M12 21v-4"/>
+                            <path d="M7 18c1.5-1 3.5-1.5 5-1.5s3.5.5 5 1.5"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-serif text-xl sm:text-2xl font-bold text-burgundy tracking-tight">Медицинский туризм</span>
+                        <span class="block text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">в Китай</span>
+                    </div>
+                </a>
+
+                <!-- Навигация для ПК -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+                    <a href="#services" class="hover:text-burgundy transition-colors">Услуги</a>
+                    <a href="#acupotomy" class="hover:text-burgundy transition-colors">Иглонож</a>
+                    <a href="#dates" class="hover:text-burgundy transition-colors">Даты выезда</a>
+                    <a href="#advantages" class="hover:text-burgundy transition-colors">Преимущества</a>
+                    <a href="#contacts" class="hover:text-burgundy transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Кнопка записи и мобильное меню -->
+                <div class="flex items-center gap-3">
+                    <a href="#contacts" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-burgundy text-white text-sm font-medium shadow-md shadow-burgundy/20 hover:bg-burgundy-dark transition-all">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        <span>Записаться</span>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="lg:hidden p-2.5 rounded-xl border border-gold/30 text-charcoal hover:bg-cream-dark transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gold/20 px-4 pt-3 pb-5 shadow-lg">
+            <div class="flex flex-col space-y-2">
+                <a href="#services" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-charcoal font-medium">Услуги</a>
+                <a href="#acupotomy" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-charcoal font-medium">Иглонож</a>
+                <a href="#dates" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-charcoal font-medium">Даты выезда</a>
+                <a href="#advantages" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-charcoal font-medium">Преимущества</a>
+                <a href="#contacts" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-cream text-charcoal font-medium">Контакты</a>
+                <a href="#contacts" class="mobile-link mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-burgundy text-white font-medium">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    <span>Записаться</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20">
+        <!-- 2. Главный экран (Hero) -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-white via-cream to-cream-dark/50 py-14 sm:py-20 lg:py-24">
+            <!-- Декоративные элементы в восточном стиле -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-burgundy/5 blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Текстовая колонка -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gold/40 shadow-sm text-xs sm:text-sm font-medium text-burgundy">
+                            <span class="w-2 h-2 rounded-full bg-burgundy animate-pulse"></span>
+                            <span>Эстетика, стоматология и восстановление</span>
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.1] tracking-tight">
+                            Медицинский туризм и эстетическая медицина <span class="text-burgundy italic">в Китае</span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Ваша красота и здоровье в надёжных руках профессионалов! Индивидуальный подбор программ и полное сопровождение поездки.
+                        </p>
+
+                        <!-- Краткие акценты -->
+                        <div class="grid sm:grid-cols-2 gap-3 pt-2 max-w-xl mx-auto lg:mx-0 text-left">
+                            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm p-3 rounded-2xl border border-gold/20 shadow-sm">
+                                <div class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-charcoal">Голливудская улыбка</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm p-3 rounded-2xl border border-gold/20 shadow-sm">
+                                <div class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-charcoal">Пластика лица без общего наркоза</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm p-3 rounded-2xl border border-gold/20 shadow-sm">
+                                <div class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                                    <i data-lucide="activity" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-charcoal">Похудение и подтяжка кожи</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm p-3 rounded-2xl border border-gold/20 shadow-sm">
+                                <div class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-medium text-charcoal">Восстановление суставов и позвоночника</span>
+                            </div>
+                        </div>
+
+                        <!-- Кнопки действий -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-burgundy text-white font-medium shadow-lg shadow-burgundy/25 hover:bg-burgundy-dark transition-all">
+                                <span>Смотреть услуги</span>
+                                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#contacts" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-burgundy border border-burgundy/25 font-medium shadow-sm hover:border-burgundy hover:bg-cream transition-all">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Связаться с Ириной</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Визуальная карточка справа -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <!-- Золотая рамка-подложка -->
+                            <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border-2 border-gold/40"></div>
+                            <div class="relative rounded-[2rem] overflow-hidden bg-white shadow-2xl border border-white">
+                                <img
+                                    src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80"
+                                    alt="Эстетическая медицина и гармония в Китае"
+                                    class="w-full h-[380px] sm:h-[460px] object-cover"
+                                    onerror="this.src='https://placehold.co/800x960/F0E9DD/8B1E3F?text=Медицина+в+Китае'"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/10 to-transparent"></div>
+                                <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white">
+                                    <p class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold mb-2">Предзапись открыта</p>
+                                    <p class="font-serif text-2xl sm:text-3xl font-semibold leading-snug">Ближайшие выезды в январе 2027 года</p>
+                                    <p class="text-sm text-white/80 mt-2">Комфортная организация поездки и сопровождение на всех этапах</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Блок «Ближайшие даты выезда — Январь 2027» -->
+        <section id="dates" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">График поездок</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mt-2">
+                        Ближайшие даты выезда — <span class="text-burgundy">Январь 2027</span>
+                    </h2>
+                    <div class="w-20 h-0.5 bg-gold mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+                    <!-- Карточка 1 -->
+                    <div class="group relative rounded-3xl bg-cream p-7 sm:p-9 border border-gold/30 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-burgundy/5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+                        <div class="relative z-10 flex flex-col h-full justify-between space-y-6">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-burgundy text-xs font-semibold uppercase tracking-wider border border-burgundy/15 mb-5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    <span>Первый заезд</span>
+                                </div>
+                                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                                    с 03 по 08 января 2027
+                                </h3>
+                                <p class="mt-4 inline-flex items-center gap-2.5 text-base sm:text-lg font-semibold text-burgundy bg-burgundy/10 px-4 py-2 rounded-2xl">
+                                    <i data-lucide="smile" class="w-5 h-5 shrink-0"></i>
+                                    <span>Скидка на зубы (стоматология)</span>
+                                </p>
+                            </div>
+                            <a href="#contacts" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full bg-burgundy text-white font-medium hover:bg-burgundy-dark transition-colors">
+                                <span>Забронировать место</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="group relative rounded-3xl bg-cream p-7 sm:p-9 border border-gold/30 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-bl-full transition-transform group-hover:scale-110"></div>
+                        <div class="relative z-10 flex flex-col h-full justify-between space-y-6">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-burgundy text-xs font-semibold uppercase tracking-wider border border-burgundy/15 mb-5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    <span>Второй заезд</span>
+                                </div>
+                                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                                    с 13 по 18 января 2027
+                                </h3>
+                                <p class="mt-4 inline-flex items-center gap-2.5 text-base sm:text-lg font-semibold text-burgundy bg-burgundy/10 px-4 py-2 rounded-2xl">
+                                    <i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i>
+                                    <span>Скидка на пластику</span>
+                                </p>
+                            </div>
+                            <a href="#contacts" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full bg-burgundy text-white font-medium hover:bg-burgundy-dark transition-colors">
+                                <span>Забронировать место</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Пометка о количестве мест -->
+                <div class="mt-10 max-w-2xl mx-auto text-center">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold/15 border border-gold/40 text-charcoal text-sm sm:text-base font-medium">
+                        <i data-lucide="info" class="w-4 h-4 text-burgundy shrink-0"></i>
+                        <span>Количество мест ограничено. Открыта предзапись.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Блок «Косметологические, стоматологические и медицинские услуги» -->
+        <section id="services" class="py-16 sm:py-24 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Направления</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mt-2">
+                        Косметологические, стоматологические и медицинские услуги
+                    </h2>
+                    <div class="w-20 h-0.5 bg-gold mx-auto mt-4"></div>
+                    <p class="text-muted mt-4 text-base sm:text-lg">
+                        Подробная программа процедур и объём вмешательства подбираются индивидуально на консультации с врачом.
+                    </p>
+                </div>
+
+                <!-- Сетка из 10 карточек услуг (БЕЗ ЦЕН) -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 1 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-gold/20 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-full bg-burgundy text-white font-serif font-bold text-lg flex items-center justify-center">1</span>
+                            <i data-lucide="eye" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Блефаропластика век</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Верх и низ (классическая методика при отсутствии жировых пакетов и грыж).
+                        </p>
+                    </article>
+
+                    <!-- 2 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-gold/20 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-full bg-burgundy text-white font-serif font-bold text-lg flex items-center justify-center">2</span>
+                            <i data-lucide="sparkles" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Фасциальная круговая подтяжка лица</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Комплексный суперлифтинг трёх зон: височно-скуловой, 2/3 лица и челюстно-шейной.
+                        </p>
+                    </article>
+
+                    <!-- 3 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-gold/20 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-full bg-burgundy text-white font-serif font-bold text-lg flex items-center justify-center">3</span>
+                            <i data-lucide="user-check" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Круговая подтяжка лица</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Фейслифт у врача с подтяжкой височно-скуловой зоны.
+                        </p>
+                    </article>
+
+                    <!-- 4 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-gold/20 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-full bg-burgundy text-white font-serif font-bold text-lg flex items-center justify-center">4</span>
+                            <i data-lucide="sun" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Полностью круговая и височная подтяжка</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Комплексная подтяжка у виска, 2/3 лица и (при показаниях) зоны шеи.
+                        </p>
+                    </article>
+
+                    <!-- 5 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-gold/20 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-full bg-burgundy text-white font-serif font-bold text-lg flex items-center justify-center">5</span>
+                            <i data-lucide="wand-2" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Удаление жира под подбородком</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Коррекция овала и подбородочной области (объём процедуры определяется индивидуально).
+                        </p>
+                    </article>
+
+                    <!-- 6 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-gold/20 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-full bg-burgundy text-white font-serif font-bold text-lg flex items-center justify-center">6</span>
+                            <i data-lucide="plus-circle" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Индивидуальные дополнения</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Дополнительные процедуры и комплексы подбираются врачом на месте.
+                        </p>
+                    </article>
+
+                    <!-- 7 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-gold/20 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-full bg-burgundy text-white font-serif font-bold text-lg flex items-center justify-center">7</span>
+                            <i data-lucide="smile" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Голливудская улыбка</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Современная стоматология, создание идеальной улыбки быстро и качественно.
+                        </p>
+                    </article>
+
+                    <!-- 8 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-gold/20 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-full bg-burgundy text-white font-serif font-bold text-lg flex items-center justify-center">8</span>
+                            <i data-lucide="heart" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Пластика лица (без общего наркоза)</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Омоложение, чёткий овал лица и устранение возрастных изменений с комфортным восстановлением.
+                        </p>
+                    </article>
+
+                    <!-- 9 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-7 border border-gold/20 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-full bg-burgundy text-white font-serif font-bold text-lg flex items-center justify-center">9</span>
+                            <i data-lucide="feather" class="w-5 h-5 text-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Похудение + подтяжка кожи</h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Руки, ноги, живот, спина (без обрезания) — коррекция фигуры, уменьшение объёмов и упругая кожа без больших разрезов.
+                        </p>
+                    </article>
+
+                    <!-- 10 (на широких экранах выделена на всю ширину для гармонии сетки) -->
+                    <article class="sm:col-span-2 lg:col-span-3 bg-gradient-to-r from-white to-cream-dark/60 rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+                        <div class="flex items-center gap-4 shrink-0">
+                            <span class="w-11 h-11 rounded-full bg-burgundy text-white font-serif font-bold text-xl flex items-center justify-center">10</span>
+                            <div class="w-12 h-12 rounded-2xl bg-jade/10 text-jade flex items-center justify-center">
+                                <i data-lucide="activity" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mb-1.5">Восстановление суставов и позвоночника (грыжи, протрузии)</h3>
+                            <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                Современные методики лечения, снижение боли, восстановление подвижности и качества жизни.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Блок «Процедура Иглонож» (зелёно-кремовый акцентный блок) -->
+        <section id="acupotomy" class="py-16 sm:py-24 bg-jade-light relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-16 -right-16 w-72 h-72 rounded-full bg-jade/10 blur-2xl"></div>
+            <div class="pointer-events-none absolute -bottom-16 -left-16 w-72 h-72 rounded-full bg-gold/15 blur-2xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Левая колонка: заголовок, описание и фото -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-jade text-xs font-semibold uppercase tracking-[0.2em] border border-jade/20">
+                            <i data-lucide="leaf" class="w-3.5 h-3.5"></i>
+                            <span>Восточная гармония</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-jade leading-tight">
+                            Процедура «Иглонож»
+                        </h2>
+                        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed">
+                            Иглонож помогает восстановить подвижность, снять боль и улучшить качество жизни.
+                        </p>
+                        <div class="rounded-3xl overflow-hidden shadow-lg border-4 border-white">
+                            <img
+                                src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80"
+                                alt="Восточная терапия и восстановление спины"
+                                class="w-full h-64 sm:h-72 object-cover"
+                                onerror="this.src='https://placehold.co/800x600/E9F0EC/2C523E?text=Процедура+Иглонож'"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: список показаний в виде плашек -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 border border-jade/15 shadow-sm">
+                            <h3 class="font-serif text-2xl font-bold text-charcoal mb-6 flex items-center gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-6 h-6 text-jade"></i>
+                                <span>Метод показан при таких состояниях, как:</span>
+                            </h3>
+
+                            <div class="grid sm:grid-cols-2 gap-3.5">
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Межпозвоночные грыжи и протрузии</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Остеохондроз шейного, грудного и поясничного отделов</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Спондилёз</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Хронические боли в спине</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Радикулит</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Артроз и артрит суставов</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Плечелопаточный периартрит</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Туннельные синдромы (синдром запястного канала)</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Контрактуры после травм</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Спортивные повреждения</span>
+                                </div>
+                                <div class="sm:col-span-2 flex items-center gap-3 p-3.5 rounded-2xl bg-jade-light/70 border border-jade/10">
+                                    <span class="w-8 h-8 rounded-full bg-jade text-white flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                                    <span class="text-sm font-medium text-charcoal">Ограничение подвижности суставов</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Блок «Почему выбирают нас» (5 преимуществ) -->
+        <section id="advantages" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Наши ценности</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mt-2">
+                        Почему выбирают нас
+                    </h2>
+                    <div class="w-20 h-0.5 bg-gold mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                    <div class="bg-cream rounded-3xl p-6 text-center border border-gold/25 flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-white text-burgundy border border-gold/40 flex items-center justify-center shadow-sm mb-4">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-medium text-charcoal text-sm sm:text-base leading-snug">
+                            Современные технологии и опытные врачи
+                        </p>
+                    </div>
+
+                    <div class="bg-cream rounded-3xl p-6 text-center border border-gold/25 flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-white text-burgundy border border-gold/40 flex items-center justify-center shadow-sm mb-4">
+                            <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-medium text-charcoal text-sm sm:text-base leading-snug">
+                            Индивидуальный подход и чёткий план лечения
+                        </p>
+                    </div>
+
+                    <div class="bg-cream rounded-3xl p-6 text-center border border-gold/25 flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-white text-burgundy border border-gold/40 flex items-center justify-center shadow-sm mb-4">
+                            <i data-lucide="heart" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-medium text-charcoal text-sm sm:text-base leading-snug">
+                            Естественный и гармоничный результат
+                        </p>
+                    </div>
+
+                    <div class="bg-cream rounded-3xl p-6 text-center border border-gold/25 flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-white text-burgundy border border-gold/40 flex items-center justify-center shadow-sm mb-4">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-medium text-charcoal text-sm sm:text-base leading-snug">
+                            Комфортная организация поездки
+                        </p>
+                    </div>
+
+                    <div class="sm:col-span-2 lg:col-span-1 bg-cream rounded-3xl p-6 text-center border border-gold/25 flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-white text-burgundy border border-gold/40 flex items-center justify-center shadow-sm mb-4">
+                            <i data-lucide="plane" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-medium text-charcoal text-sm sm:text-base leading-snug">
+                            Сопровождение и поддержка на всех этапах
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Блок «Контакты и предзапись» -->
+        <section id="contacts" class="py-16 sm:py-24 bg-burgundy text-white relative overflow-hidden">
+            <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-gold/15 blur-3xl"></div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold-light font-semibold">Контакты и предзапись</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2">
+                    Запишитесь на консультацию
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
+                    Напишите Ирине для консультации, подбора программы и предзаписи на январь 2027 года.
+                </p>
+
+                <!-- Карточка контакта -->
+                <div class="mt-10 bg-white text-charcoal rounded-[2rem] p-7 sm:p-10 shadow-2xl border border-gold/30">
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted font-semibold">Контактное лицо</p>
+                    <p class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mt-1">Ирина</p>
+
+                    <div class="mt-5">
+                        <a href="tel:+79184464696" class="inline-flex items-center gap-3 text-2xl sm:text-3xl font-bold text-charcoal hover:text-burgundy transition-colors">
+                            <span class="w-11 h-11 rounded-full bg-cream text-burgundy flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </span>
+                            <span>8-918-446-46-96</span>
+                        </a>
+                    </div>
+
+                    <!-- Кнопки мессенджеров -->
+                    <div class="mt-8 grid sm:grid-cols-3 gap-3.5 max-w-2xl mx-auto">
+                        <a href="https://wa.me/79184464696" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#25D366] text-white font-semibold shadow-sm hover:opacity-90 transition-opacity">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://t.me/+79184464696" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#229ED9] text-white font-semibold shadow-sm hover:opacity-90 transition-opacity">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            <span>Telegram</span>
+                        </a>
+                        <a href="tel:+79184464696" class="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#5B4BFF] text-white font-semibold shadow-sm hover:opacity-90 transition-opacity">
+                            <i data-lucide="message-square" class="w-5 h-5"></i>
+                            <span>MAX</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал (Footer) -->
+    <footer class="bg-charcoal text-white/70 py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-center sm:text-left">
+            <div>
+                <span class="font-serif text-lg text-white font-semibold">Медицинский туризм в Китай</span>
+                <span class="mx-2 text-gold">•</span>
+                <span>Эстетика, стоматология и восстановление</span>
+            </div>
+            <div>
+                © 2027. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Инициализация иконок и мобильного меню -->
+    <script>
+        lucide.createIcons();
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
